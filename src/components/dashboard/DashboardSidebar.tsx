@@ -34,7 +34,12 @@ const menuItems = [
   { icon: Settings, label: "Settings", path: "/dashboard/settings" },
 ];
 
-const DashboardSidebar = ({ collapsed, onToggle, isMobile = false, onNavigate }: DashboardSidebarProps) => {
+const DashboardSidebar = ({
+  collapsed,
+  onToggle,
+  isMobile = false,
+  onNavigate,
+}: DashboardSidebarProps) => {
   const location = useLocation();
   const showLabels = isMobile || !collapsed;
 
@@ -48,19 +53,27 @@ const DashboardSidebar = ({ collapsed, onToggle, isMobile = false, onNavigate }:
     <aside
       className={cn(
         "h-screen bg-navy border-r border-navy-light/20 flex flex-col",
-        isMobile ? "w-full" : "fixed left-0 top-0 z-40 transition-all duration-300",
+        isMobile
+          ? "w-full"
+          : "fixed left-0 top-0 z-40 transition-all duration-300",
         !isMobile && (collapsed ? "w-20" : "w-64")
       )}
     >
       {/* Logo */}
       <div className="h-16 flex items-center justify-between px-4 border-b border-navy-light/20">
-        <Link to="/" className="flex items-center gap-3" onClick={handleNavClick}>
-          <img src={revupLogo} alt="Revup" className="h-10 w-auto" />
+        <Link
+          to="/"
+          className="flex items-center gap-3"
+          onClick={handleNavClick}
+        >
+          <img src={revupLogo} alt="Revup" className="h-12 w-auto" />
           {showLabels && (
-            <span className="font-heading font-bold text-xl text-white">Revup</span>
+            <span className="font-heading font-bold text-xl text-white">
+              Revup
+            </span>
           )}
         </Link>
-        
+
         {/* Toggle Button - inside header for better UX */}
         {!isMobile && (
           <button
@@ -92,7 +105,9 @@ const DashboardSidebar = ({ collapsed, onToggle, isMobile = false, onNavigate }:
                 <item.icon
                   className={cn(
                     "h-5 w-5 flex-shrink-0",
-                    isActive ? "text-teal" : "text-navy-light group-hover:text-white"
+                    isActive
+                      ? "text-teal"
+                      : "text-navy-light group-hover:text-white"
                   )}
                 />
                 {showLabels && (
@@ -106,10 +121,12 @@ const DashboardSidebar = ({ collapsed, onToggle, isMobile = false, onNavigate }:
 
       {/* User Section */}
       <div className="p-4 border-t border-navy-light/20">
-        <div className={cn(
-          "flex items-center gap-3 mb-4",
-          !showLabels && "justify-center"
-        )}>
+        <div
+          className={cn(
+            "flex items-center gap-3 mb-4",
+            !showLabels && "justify-center"
+          )}
+        >
           <div className="w-10 h-10 rounded-full bg-gradient-to-br from-teal to-teal-light flex items-center justify-center text-white font-bold">
             JD
           </div>
