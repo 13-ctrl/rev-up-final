@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import revupLogo from "@/assets/revup-logo.png";
+import semiIcon from "@/assets/semi-icon.png";
 
 interface DashboardSidebarProps {
   collapsed: boolean;
@@ -63,24 +63,33 @@ const DashboardSidebar = ({
       <div className="h-16 flex items-center justify-between px-4 border-b border-navy-light/20">
         <Link
           to="/"
-          className="flex items-center gap-3"
+          className="flex items-center gap-3 min-w-0"
           onClick={handleNavClick}
         >
-          <img src={revupLogo} alt="Revup" className="h-12 w-auto" />
+          {/* Fixed size logo container */}
+          <div className="flex-shrink-0 w-[40px] h-[80px] flex items-center justify-center ">
+            <img
+              src={semiIcon}
+              alt="Revup"
+              className="h-full w-auto max-w-full object-contain mr-1"
+            />
+          </div>
+
+          {/* Text - hidden when collapsed */}
           {showLabels && (
-            <span className="font-heading font-bold text-xl text-white">
+            <span className="font-heading font-bold text-xl text-white whitespace-nowrap">
               Revup
             </span>
           )}
         </Link>
 
-        {/* Toggle Button - inside header for better UX */}
+        {/* Toggle Button */}
         {!isMobile && (
           <button
             onClick={onToggle}
-            className="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-navy-light hover:text-white transition-colors"
+            className="w-5 h-12 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-navy-light hover:text-white transition-colors flex-shrink-0"
           >
-            {collapsed ? <ChevronRight size={18} /> : <ChevronLeft size={18} />}
+            {collapsed ? <ChevronRight size={11} /> : <ChevronLeft size={11} />}
           </button>
         )}
       </div>
@@ -127,7 +136,7 @@ const DashboardSidebar = ({
             !showLabels && "justify-center"
           )}
         >
-          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-teal to-teal-light flex items-center justify-center text-white font-bold">
+          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-teal to-teal-light flex items-center justify-center text-white font-bold flex-shrink-0">
             JD
           </div>
           {showLabels && (
@@ -145,7 +154,7 @@ const DashboardSidebar = ({
             !showLabels && "justify-center"
           )}
         >
-          <LogOut className="h-5 w-5" />
+          <LogOut className="h-5 w-5 flex-shrink-0" />
           {showLabels && <span>Sign Out</span>}
         </Link>
       </div>

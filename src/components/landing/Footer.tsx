@@ -34,7 +34,7 @@ const Footer = () => {
               <img 
                 src={revupLogo} 
                 alt="Revup Logo" 
-                className="h-10 w-auto object-contain brightness-0 invert"
+                className="h-[100px] w-auto object-contain brightness-0 invert"
               />
             </Link>
             <p className="text-background/70 text-sm leading-relaxed mb-6">

@@ -13,7 +13,7 @@ const CTASection = () => {
         <div className="max-w-3xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-foreground/10 border border-primary-foreground/20 backdrop-blur-sm mb-6">
             <Sparkles className="w-4 h-4 text-accent" />
-            <span className="text-sm text-primary-foreground/90 font-medium">
+            <span className="text-fsm text-primary-foreground/90 font-medium">
               Join thousands of successful matches
             </span>
           </div>

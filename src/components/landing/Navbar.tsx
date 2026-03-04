@@ -20,10 +20,10 @@ const Navbar = () => {
         <div className="flex items-center justify-between h-16 lg:h-20">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2">
-            <img 
-              src={revupLogo} 
-              alt="Revup Logo" 
-              className="h-10 lg:h-12 w-auto object-contain"
+            <img
+              src={revupLogo}
+              alt="Revup Logo"
+              className="h-[80px] lg:h-[90px] w-auto object-contain"
             />
           </Link>
 
